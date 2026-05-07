@@ -1,0 +1,10 @@
+services:
+  postgres:
+    image: postgres:latest
+    environment:
+      - POSTGRES_PASSWORD=123
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./исходные данные:/data
+    ports:
+        - "57323:5432"
